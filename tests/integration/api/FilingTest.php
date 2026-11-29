@@ -99,7 +99,7 @@ class FilingTest extends PigeonholeTestCase
         $this->file(3, self::CAROL, ['pigeonholeArchived' => true]);
 
         $this->assertSame([3], $this->listed(self::ALICE, ['folder' => '1']));
-        $this->assertSame([2], $this->listed(self::CAROL), "Carol archived the group; alice and bob still see it");
+        $this->assertSame([2], $this->listed(self::CAROL), 'Carol archived the group; alice and bob still see it');
         $this->assertSame([1, 3, 4], $this->listed(self::BOB));
     }
 
