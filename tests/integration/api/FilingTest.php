@@ -155,8 +155,8 @@ class FilingTest extends PigeonholeTestCase
         $this->file(3, self::CAROL, ['pigeonholeFolderId' => null, 'pigeonholeArchived' => true]);
         $this->file(3, self::ALICE, ['pigeonholeFolderId' => 1]);
 
-        // Through Group Messages' own leave endpoint.
-        $this->assertSame(200, $this->call('POST', '/api/dialogs/3/leave', self::ALICE)[0]);
+        // Group Messages' own leave on Flarum 2.0 (200); core's from 2.1 (204).
+        $this->assertContains($this->call('POST', '/api/dialogs/3/leave', self::ALICE)[0], [200, 204]);
         $this->assertNull($this->filing(self::ALICE, 3));
         $this->assertNotNull($this->filing(self::CAROL, 3), "Carol's filing is hers");
 
@@ -164,6 +164,25 @@ class FilingTest extends PigeonholeTestCase
         $this->database()->table('dialog_user')->insert(['dialog_id' => 3, 'user_id' => self::ALICE, 'joined_at' => Carbon::now(), 'last_read_message_id' => 0]);
         $this->assertSame([3], array_values(array_intersect([3], $this->listed(self::ALICE))));
         $this->assertSame([], $this->listed(self::ALICE, ['folder' => '1']));
+    }
+
+    #[Test]
+    public function leaving_a_conversation_sent_to_a_user_group_takes_it_out_of_your_folders()
+    {
+        if (! class_exists('Flarum\\Messages\\Dialog\\Event\\UserLeft')) {
+            $this->markTestSkipped('Conversations sent to user groups are new in Flarum 2.1.');
+        }
+
+        // Sent to the Members group too: core keeps alice's place, marked as
+        // left, so no foreign key removes her filing. Runs on SQLite as well.
+        $this->database()->table('dialog_group')->insert(['dialog_id' => 3, 'group_id' => 3]);
+        $this->file(3, self::CAROL, ['pigeonholeArchived' => true]);
+        $this->file(3, self::ALICE, ['pigeonholeFolderId' => 1]);
+
+        $this->assertSame(204, $this->call('POST', '/api/dialogs/3/leave', self::ALICE)[0]);
+        $this->assertNotNull($this->database()->table('dialog_user')->where('dialog_id', 3)->where('user_id', self::ALICE)->value('left_at'));
+        $this->assertNull($this->filing(self::ALICE, 3));
+        $this->assertNotNull($this->filing(self::CAROL, 3), "Carol's filing is hers");
     }
 
     #[Test]

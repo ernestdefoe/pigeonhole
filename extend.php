@@ -4,6 +4,7 @@ use Ernestdefoe\Pigeonhole\Api\DialogFields;
 use Ernestdefoe\Pigeonhole\Api\FolderResource;
 use Ernestdefoe\Pigeonhole\Data\MessageFolders;
 use Ernestdefoe\Pigeonhole\Filing;
+use Ernestdefoe\Pigeonhole\Listener\DropFilingWhenUserLeft;
 use Ernestdefoe\Pigeonhole\Search\FolderFilter;
 use Flarum\Extend;
 use Flarum\Gdpr\Extend\UserData;
@@ -36,6 +37,10 @@ return [
     (new Extend\SearchDriver(DatabaseSearchDriver::class))
         ->addFilter(DialogSearcher::class, FolderFilter::class)
         ->addMutator(DialogSearcher::class, FolderFilter::hideArchived(...)),
+
+    // Flarum 2.1's own group leave (a string: the event class is new in 2.1).
+    (new Extend\Event())
+        ->listen('Flarum\\Messages\\Dialog\\Event\\UserLeft', DropFilingWhenUserLeft::class),
 
     (new Extend\Conditional())
         ->whenExtensionEnabled('flarum-gdpr', fn () => [
