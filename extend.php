@@ -1,11 +1,11 @@
 <?php
 
-use Ernestdefoe\Pigeonhole\Api\DialogFields;
-use Ernestdefoe\Pigeonhole\Api\FolderResource;
-use Ernestdefoe\Pigeonhole\Data\MessageFolders;
-use Ernestdefoe\Pigeonhole\Filing;
-use Ernestdefoe\Pigeonhole\Listener\DropFilingWhenUserLeft;
-use Ernestdefoe\Pigeonhole\Search\FolderFilter;
+use ErnestDefoe\Pigeonhole\Api\DialogFields;
+use ErnestDefoe\Pigeonhole\Api\FolderResource;
+use ErnestDefoe\Pigeonhole\Data\MessageFolders;
+use ErnestDefoe\Pigeonhole\Filing;
+use ErnestDefoe\Pigeonhole\Listener\DropFilingWhenUserLeft;
+use ErnestDefoe\Pigeonhole\Search\FolderFilter;
 use Flarum\Extend;
 use Flarum\Gdpr\Extend\UserData;
 use Flarum\Messages\Api\Resource\DialogResource;

@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Pigeonhole\Tests\integration\api;
+namespace ErnestDefoe\Pigeonhole\Tests\integration\api;
 
-use Ernestdefoe\Pigeonhole\Folder;
-use Ernestdefoe\Pigeonhole\Tests\integration\PigeonholeTestCase;
+use ErnestDefoe\Pigeonhole\Folder;
+use ErnestDefoe\Pigeonhole\Tests\integration\PigeonholeTestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 /** A member's own folders: who sees them, who changes them, what they take. */

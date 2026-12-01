@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Pigeonhole\Api;
+namespace ErnestDefoe\Pigeonhole\Api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Pigeonhole\Filing;
-use Ernestdefoe\Pigeonhole\Folder;
+use ErnestDefoe\Pigeonhole\Filing;
+use ErnestDefoe\Pigeonhole\Folder;
 use Flarum\Api\Context;
 use Flarum\Api\Endpoint;
 use Flarum\Api\Resource\AbstractDatabaseResource;

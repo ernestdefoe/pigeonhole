@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Pigeonhole\Data;
+namespace ErnestDefoe\Pigeonhole\Data;
 
-use Ernestdefoe\Pigeonhole\Folder;
+use ErnestDefoe\Pigeonhole\Folder;
 use Flarum\Gdpr\Data\Type;
 use Illuminate\Support\Arr;
 

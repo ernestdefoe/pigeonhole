@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Pigeonhole\Tests\integration;
+namespace ErnestDefoe\Pigeonhole\Tests\integration;
 
 use Carbon\Carbon;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;

@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Pigeonhole\Search;
+namespace ErnestDefoe\Pigeonhole\Search;
 
-use Ernestdefoe\Pigeonhole\Filing;
+use ErnestDefoe\Pigeonhole\Filing;
 use Flarum\Search\Database\DatabaseSearchState;
 use Flarum\Search\Filter\FilterInterface;
 use Flarum\Search\SearchCriteria;

@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Pigeonhole\Listener;
+namespace ErnestDefoe\Pigeonhole\Listener;
 
-use Ernestdefoe\Pigeonhole\Filing;
+use ErnestDefoe\Pigeonhole\Filing;
 
 /**
  * Flarum 2.1 runs leaving a group itself. It removes the member's place in

@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Pigeonhole\Tests\integration\api;
+namespace ErnestDefoe\Pigeonhole\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Pigeonhole\Tests\integration\PigeonholeTestCase;
+use ErnestDefoe\Pigeonhole\Tests\integration\PigeonholeTestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 /** Putting conversations in folders and the archive, and who may. */

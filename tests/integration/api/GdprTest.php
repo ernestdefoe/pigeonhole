@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Pigeonhole\Tests\integration\api;
+namespace ErnestDefoe\Pigeonhole\Tests\integration\api;
 
-use Ernestdefoe\Pigeonhole\Data\MessageFolders;
-use Ernestdefoe\Pigeonhole\Tests\integration\PigeonholeTestCase;
+use ErnestDefoe\Pigeonhole\Data\MessageFolders;
+use ErnestDefoe\Pigeonhole\Tests\integration\PigeonholeTestCase;
 use Flarum\User\User;
 use PHPUnit\Framework\Attributes\Test;
 

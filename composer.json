@@ -45,12 +45,13 @@
     "prefer-stable": true,
     "autoload": {
         "psr-4": {
-            "Ernestdefoe\\Pigeonhole\\": "src/"
-        }
+            "ErnestDefoe\\Pigeonhole\\": "src/"
+        },
+        "files": ["compat.php"]
     },
     "autoload-dev": {
         "psr-4": {
-            "Ernestdefoe\\Pigeonhole\\Tests\\": "tests/"
+            "ErnestDefoe\\Pigeonhole\\Tests\\": "tests/"
         }
     },
     "require-dev": {

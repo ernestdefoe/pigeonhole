@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Pigeonhole;
+namespace ErnestDefoe\Pigeonhole;
 
 use Flarum\Database\AbstractModel;
 use Flarum\User\User;
