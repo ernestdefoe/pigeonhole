@@ -232,30 +232,36 @@ app.initializers.add('ernestdefoe-pigeonhole', () => {
   });
 
   // ----- A conversation's ⋯ menu: move it, archive it.
-  reg.onLoad('flarum-messages', 'forum/components/DialogSection', (DialogSection) => {
-    extend(DialogSection.prototype, 'controlItems', function (items) {
-      const dialog = this.attrs.dialog;
-      if (!app.session.user || !dialog) return;
+  // DialogSection's menu up to Flarum 2.1.0-beta.3; from beta.4 the page
+  // hero heads the conversation and has the menu instead.
+  const addFolderControls = function (items) {
+    const dialog = this.attrs.dialog;
+    if (!app.session.user || !dialog) return;
 
-      const archived = isArchived(dialog);
+    const archived = isArchived(dialog);
 
-      items.add(
-        'pigeonholeMove',
-        <Button icon="fas fa-folder-open" onclick={() => openModal('MoveModal', { dialog })}>
-          {t('dialog.move_to')}
-        </Button>,
-        55
-      );
+    items.add(
+      'pigeonholeMove',
+      <Button icon="fas fa-folder-open" onclick={() => openModal('MoveModal', { dialog })}>
+        {t('dialog.move_to')}
+      </Button>,
+      55
+    );
 
-      items.add(
-        'pigeonholeArchive',
-        <Button icon={archived ? 'fas fa-box-open' : 'fas fa-box-archive'} onclick={() => folders.archive(dialog, !archived).catch(() => {})}>
-          {t(archived ? 'dialog.unarchive' : 'dialog.archive')}
-        </Button>,
-        54
-      );
+    items.add(
+      'pigeonholeArchive',
+      <Button icon={archived ? 'fas fa-box-open' : 'fas fa-box-archive'} onclick={() => folders.archive(dialog, !archived).catch(() => {})}>
+        {t(archived ? 'dialog.unarchive' : 'dialog.archive')}
+      </Button>,
+      54
+    );
+  };
+
+  for (const name of ['DialogSection', 'MessagesPageHero']) {
+    reg.onLoad('flarum-messages', `forum/components/${name}`, (Component) => {
+      if (typeof Component.prototype.controlItems === 'function') extend(Component.prototype, 'controlItems', addFolderControls);
     });
-  });
+  }
 
   // ----- With nothing to list, Flarum shows a tile in place of the whole
   // list, folder bar and all. The bar stays above it, or an emptied folder
