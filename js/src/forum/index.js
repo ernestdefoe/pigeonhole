@@ -232,8 +232,7 @@ app.initializers.add('ernestdefoe-pigeonhole', () => {
   });
 
   // ----- A conversation's ⋯ menu: move it, archive it.
-  // DialogSection's menu up to Flarum 2.1.0-beta.3; from beta.4 the page
-  // hero heads the conversation and has the menu instead.
+  // On the page hero, which heads the conversation (flarum/messages 2.1.0-beta.4+).
   const addFolderControls = function (items) {
     const dialog = this.attrs.dialog;
     if (!app.session.user || !dialog) return;
@@ -257,11 +256,9 @@ app.initializers.add('ernestdefoe-pigeonhole', () => {
     );
   };
 
-  for (const name of ['DialogSection', 'MessagesPageHero']) {
-    reg.onLoad('flarum-messages', `forum/components/${name}`, (Component) => {
-      if (typeof Component.prototype.controlItems === 'function') extend(Component.prototype, 'controlItems', addFolderControls);
-    });
-  }
+  reg.onLoad('flarum-messages', 'forum/components/MessagesPageHero', (MessagesPageHero) => {
+    extend(MessagesPageHero.prototype, 'controlItems', addFolderControls);
+  });
 
   // ----- With nothing to list, Flarum shows a tile in place of the whole
   // list, folder bar and all. The bar stays above it, or an emptied folder
