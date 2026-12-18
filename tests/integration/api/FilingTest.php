@@ -155,17 +155,12 @@ class FilingTest extends PigeonholeTestCase
         $this->file(3, self::CAROL, ['pigeonholeFolderId' => null, 'pigeonholeArchived' => true]);
         $this->file(3, self::ALICE, ['pigeonholeFolderId' => 1]);
 
-        // Group Messages' own leave on Flarum 2.0 (200); core's from 2.1 (204).
-        $this->assertContains($this->call('POST', '/api/dialogs/3/leave', self::ALICE)[0], [200, 204]);
+        $this->assertSame(204, $this->call('POST', '/api/dialogs/3/leave', self::ALICE)[0]);
         $this->assertNull($this->filing(self::ALICE, 3));
         $this->assertNotNull($this->filing(self::CAROL, 3), "Carol's filing is hers");
 
-        // And rejoining starts clean. flarum/messages 2.0 deleted her row; 2.1 keeps it, marked as left.
-        $kept = $this->database()->getSchemaBuilder()->hasColumn('dialog_user', 'left_at');
-        $this->database()->table('dialog_user')->updateOrInsert(
-            ['dialog_id' => 3, 'user_id' => self::ALICE],
-            ['joined_at' => Carbon::now(), 'last_read_message_id' => 0] + ($kept ? ['left_at' => null, 'is_recipient' => true] : [])
-        );
+        // And rejoining starts clean. flarum/messages 2.1 kept her row, marked as left: rejoining clears that.
+        $this->database()->table('dialog_user')->where('dialog_id', 3)->where('user_id', self::ALICE)->update(['joined_at' => Carbon::now(), 'left_at' => null, 'is_recipient' => true, 'last_read_message_id' => 0]);
         $this->assertSame([3], array_values(array_intersect([3], $this->listed(self::ALICE))));
         $this->assertSame([], $this->listed(self::ALICE, ['folder' => '1']));
     }
@@ -183,8 +178,7 @@ class FilingTest extends PigeonholeTestCase
         $this->file(3, self::CAROL, ['pigeonholeArchived' => true]);
         $this->file(3, self::ALICE, ['pigeonholeFolderId' => 1]);
 
-        // Group Messages' own leave on Flarum 2.0 (200); core's from 2.1 (204).
-        $this->assertContains($this->call('POST', '/api/dialogs/3/leave', self::ALICE)[0], [200, 204]);
+        $this->assertSame(204, $this->call('POST', '/api/dialogs/3/leave', self::ALICE)[0]);
         $this->assertNotNull($this->database()->table('dialog_user')->where('dialog_id', 3)->where('user_id', self::ALICE)->value('left_at'));
         $this->assertNull($this->filing(self::ALICE, 3));
         $this->assertNotNull($this->filing(self::CAROL, 3), "Carol's filing is hers");
