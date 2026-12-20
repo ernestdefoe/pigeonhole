@@ -23,6 +23,9 @@ export default function dragSort(e, { row, rows, ids, onsort, axis = 'y', mouseO
   const target = e.currentTarget;
   const rects = rows.map((el) => el.getBoundingClientRect());
   const length = size(rects[from]);
+  // A row laid out right-to-left runs the other way: the rows before this one are on its right.
+  const rtl = x && getComputedStyle(row).direction === 'rtl';
+  const sign = rtl ? -1 : 1;
   let to = from;
   let dragging = false;
 
@@ -38,14 +41,14 @@ export default function dragSort(e, { row, rows, ids, onsort, axis = 'y', mouseO
     event.preventDefault();
 
     const middle = begin(rects[from]) + size(rects[from]) / 2 + delta;
-    to = rects.filter((rect, index) => index !== from && begin(rect) + size(rect) / 2 < middle).length;
+    to = rects.filter((rect, index) => index !== from && sign * (begin(rect) + size(rect) / 2 - middle) < 0).length;
 
     const shift = (px) => (x ? `translateX(${px}px)` : `translateY(${px}px)`);
 
     rows.forEach((el, index) => {
       if (index === from) el.style.transform = shift(delta);
-      else if (from < to && index > from && index <= to) el.style.transform = shift(-length);
-      else if (from > to && index >= to && index < from) el.style.transform = shift(length);
+      else if (from < to && index > from && index <= to) el.style.transform = shift(-sign * length);
+      else if (from > to && index >= to && index < from) el.style.transform = shift(sign * length);
       else el.style.transform = '';
     });
   };

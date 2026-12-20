@@ -16,10 +16,10 @@
 }
 // Beside the first row of chips, the rest wrap under them at full width.
 .PigeonholeBar-more.Button--icon {
-  float: right;
+  float: inline-end;
   width: 26px;
   height: 26px;
-  margin-left: 4px;
+  margin-inline-start: 4px;
   padding: 0;
 }
 .PigeonholeBar-chips {
@@ -27,7 +27,8 @@
 }
 .PigeonholeBar-chip {
   display: inline-flex;
-  margin: 0 6px 6px 0;
+  margin-block: 0 6px;
+  margin-inline: 0 6px;
   vertical-align: top;
   align-items: center;
   justify-content: center;
@@ -113,7 +114,7 @@
   align-items: center;
   gap: 4px;
   max-width: 50%;
-  margin-right: 6px;
+  margin-inline-end: 6px;
   padding: 0 6px;
   border-radius: 9px;
   font-size: 11px;
@@ -246,7 +247,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 4px 6px 4px 0;
+  padding-block: 4px;
+  padding-inline: 0 6px;
   border-radius: var(--border-radius);
 
   &.is-dragging {
@@ -274,7 +276,7 @@
 .PigeonholeMoveModal-choice {
   width: 100%;
   margin-bottom: 4px;
-  text-align: left;
+  text-align: start;
   background: none;
 
   justify-content: flex-start;
